@@ -26,10 +26,11 @@ Unity 경험이 다른 팀원이 같은 씬을 열고 Windows 제출 빌드를 �
 ## 팀 작업과 충돌 예방
 
 1. 최신 `main`에서 `feat/player-movement`, `fix/gate-trigger`, `docs/setup`, `chore/import-assets`처럼 작업 단위 브랜치를 만든다. 커밋 제목은 `[type] message` 한 줄로 작성한다.
-2. 착수할 때 작업 범위와 씬·Prefab 담당자를 공유한다. `Main.unity`는 합의한 한 사람이 통합하고, 나머지는 기능 단위 Prefab 또는 별도 작업 씬으로 개발한다.
-3. 에셋과 `.meta`를 함께 이동한다. Visible Meta Files와 Force Text를 유지한다. 파일명 표기와 참조의 대소문자를 일치시키고 플랫폼 전용 경로를 스크립트에 넣지 않는다.
-4. Unity에서 시작 씬과 수정한 동작을 확인하고 `main`으로 PR을 올린다. diff와 검증 결과를 확인한 뒤 GitHub의 **Create merge commit**으로 병합한다. 로컬에서 병합할 때는 `git merge --no-ff`를 쓴다.
-5. 발표 전에 지정 Windows PC에서 최종 폴더를 압축 해제해 실행과 입력, 시연 흐름을 확인한다. 테스트한 OS와 빌드 범위는 PR 또는 제출 체크에 기록한다.
+2. 모델·텍스처·애니메이션·음원 등 에셋 중심 작업은 `art/<topic>`에서 진행한다. 커밋은 추가 `[feat]`, 외관 보정 `[style]`, 오류 수정 `[fix]`, 파일 정리 `[chore]`처럼 변경 목적에 맞춰 작성한다. 기능과 함께 검증할 에셋은 해당 `feat/` 브랜치에 둔다.
+3. 착수할 때 작업 범위와 씬·Prefab 담당자를 공유한다. `Main.unity`는 합의한 한 사람이 통합하고, 나머지는 기능 단위 Prefab 또는 별도 작업 씬으로 개발한다.
+4. 에셋과 `.meta`를 함께 커밋하고 이동한다. Visible Meta Files와 Force Text를 유지한다. 파일명 표기와 참조의 대소문자를 일치시키고 플랫폼 전용 경로를 스크립트에 넣지 않는다.
+5. Unity에서 시작 씬과 수정한 동작을 확인하고 `main`으로 PR을 올린다. diff와 검증 결과를 확인한 뒤 GitHub의 **Create merge commit**으로 병합한다. 로컬에서 병합할 때는 `git merge --no-ff`를 쓴다.
+6. 발표 전에 지정 Windows PC에서 최종 폴더를 압축 해제해 실행과 입력, 시연 흐름을 확인한다. 테스트한 OS와 빌드 범위는 PR 또는 제출 체크에 기록한다.
 
 ## 완료 확인
 

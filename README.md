@@ -21,11 +21,25 @@
 
 1. `main`에서 최신 내용을 받은 뒤 `feat/player-movement`, `fix/gate-trigger`, `docs/setup`, `chore/import-assets`처럼 작업 이름으로 브랜치를 만듭니다. GitHub Desktop에서는 **Fetch/Pull → Current Branch → New Branch** 순서입니다.
 2. 담당 씬이나 Prefab을 팀에 알린 뒤 작업합니다. C#과 씬을 함께 수정했다면 Unity에서 에러와 변경된 동작을 확인합니다.
-3. GitHub Desktop의 **Changes**에서 변경 파일과 `.meta`의 짝을 확인합니다. `[feat] Add player movement` 같은 제목으로 커밋하고 **Push origin**을 누릅니다.
+3. GitHub Desktop의 **Changes**에서 변경 파일과 `.meta`의 짝을 확인합니다. `[feat] Add player movement` 같은 제목으로 커밋한 뒤 새 브랜치라면 **Publish branch**, 이미 올린 브랜치라면 **Push origin**을 누릅니다.
 4. `main`으로 Pull Request를 열고 수정 내용, Unity에서 확인한 동작, 공유 씬 변경 여부를 적습니다. 변경 내용과 검증 결과를 확인한 뒤 GitHub의 **Create merge commit**으로 병합합니다.
+
+## 작업별 브랜치와 커밋 예시
+
+| 작업 | 브랜치 | 커밋 제목 |
+| --- | --- | --- |
+| 이동 기능 추가 | `feat/player-movement` | `[feat] Add player movement` |
+| 링 중복 판정 수정 | `fix/gate-trigger` | `[fix] Prevent duplicate gate scoring` |
+| 드론 모델 추가 | `art/drone-model` | `[feat] Add drone model` |
+| UI 아이콘 색 보정 | `art/hud-icons` | `[style] Adjust HUD icon colors` |
+| 누락된 텍스처 연결 복구 | `art/drone-textures` | `[fix] Restore drone texture references` |
+
+`art/`는 모델, 텍스처, 애니메이션, 음원, 배경 배치처럼 에셋 변경이 주된 작업에 씁니다. 기능에 필요한 에셋은 그 기능의 `feat/` 브랜치에 함께 넣습니다.
 
 ## 에셋 추가와 LFS
 
+- 같은 씬, Prefab, 바이너리 에셋을 수정할 때는 담당자를 먼저 맞춥니다. `Main.unity`는 통합 담당자가 수정합니다.
+- 에셋을 새로 추가할 때는 자동으로 생긴 `.meta`도 같은 커밋에 넣습니다.
 - Unity Project 창에서 파일을 옮기거나 이름을 바꾸면 Unity가 같은 GUID를 유지합니다. Finder나 탐색기에서 직접 옮길 때는 `.meta`도 함께 옮깁니다.
 - `Assets/` 안의 PSD·PSB·FBX·BLEND·TGA·EXR·WAV·MP4·MOV는 LFS에 저장합니다. 소형 PNG·JPG·SVG·MP3는 일반 Git으로 관리합니다.
 - 파일 하나가 20 MiB 이상이면 커밋 전에 줄일 수 있는지 확인합니다. 필요한 파일은 팀과 합의해 LFS 경로 규칙을 먼저 추가합니다. `git check-attr filter -- "Assets/파일경로"`와 `git lfs ls-files`로 확인합니다.

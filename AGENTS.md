@@ -14,6 +14,7 @@
 ## Git and verification
 
 - Start from the latest `main` and use a short-lived topic branch such as `feat/player-movement`, `fix/gate-trigger`, `docs/setup`, or `chore/import-assets`. Use `[type] message` commit subjects with types `feat`, `fix`, `refactor`, `chore`, `docs`, `style`, or `test`. Review the diff before staging and keep unrelated changes intact.
+- Use `art/<topic>` for asset-focused work, including models, textures, animation, audio, and scene dressing. Keep assets required by a gameplay feature in its `feat/` branch so it can be tested together. Choose the commit type by intent. Use `feat` for a new asset, `style` for cosmetic tuning, `fix` for a broken asset or reference, and `chore` for asset housekeeping.
 - Open a PR to `main` with the scope, Unity verification, and any coordinated shared-scene changes. Review the diff and checks before using GitHub’s Create merge commit option. For local integration use `git merge --no-ff`. Keep force pushes and history rewrites out of the workflow.
 - Read `.gitattributes` before adding a binary. Review individual game assets at or above 20 MiB. Add a path-specific LFS rule before staging an approved exceptional asset. Keep Unity text serialization and C# in regular Git.
 - Run the relevant scene in Play Mode and include the result in the PR. For build changes, use Unity Build Profiles for Windows x86-64 and test the full build folder on Windows. Distinguish editor checks, build generation, and actual target-platform execution.
