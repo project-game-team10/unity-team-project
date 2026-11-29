@@ -19,10 +19,10 @@
 
 ## 팀원이 작업을 올리는 순서
 
-1. `main`에서 최신 내용을 받은 뒤 `feature/이름`, `fix/이름`, `art/이름` 중 하나로 브랜치를 만듭니다. GitHub Desktop에서는 **Fetch/Pull → Current Branch → New Branch** 순서입니다.
+1. `main`에서 최신 내용을 받은 뒤 `feat/player-movement`, `fix/gate-trigger`, `docs/setup`, `chore/import-assets`처럼 작업 이름으로 브랜치를 만듭니다. GitHub Desktop에서는 **Fetch/Pull → Current Branch → New Branch** 순서입니다.
 2. 담당 씬이나 Prefab을 팀에 알린 뒤 작업합니다. C#과 씬을 함께 수정했다면 Unity에서 에러와 변경된 동작을 확인합니다.
 3. GitHub Desktop의 **Changes**에서 변경 파일과 `.meta`의 짝을 확인합니다. `[feat] Add player movement` 같은 제목으로 커밋하고 **Push origin**을 누릅니다.
-4. Pull Request에 수정 내용, 확인한 동작, 공유 씬 변경 여부를 적습니다. 팀원 리뷰 후 `main`에 병합합니다.
+4. `main`으로 Pull Request를 열고 수정 내용, Unity에서 확인한 동작, 공유 씬 변경 여부를 적습니다. 변경 내용과 검증 결과를 확인한 뒤 GitHub의 **Create merge commit**으로 병합합니다.
 
 ## 에셋 추가와 LFS
 
